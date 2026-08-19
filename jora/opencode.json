@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "burp": {
+      "type": "local",
+      "command": ["java", "-jar", "C:\\Users\\pc\\AppData\\Roaming\\BurpSuite\\mcp-proxy\\mcp-proxy.jar", "--sse-url", "http://localhost:9876"],
+      "environment": {},
+      "enabled": true
+    },
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest", "--browser", "chromium", "--proxy-server", "http://127.0.0.1:8080", "--ignore-https-errors", "--caps=vision"],
+      "environment": {},
+      "enabled": true
+    },
+    "hexstrike": {
+      "type": "local",
+      "command": ["wsl", "-e", "hexstrike_mcp", "--server", "http://127.0.0.1:8888", "--timeout", "600"],
+      "enabled": true,
+      "timeout": 90000
+    }
+  }
+}
